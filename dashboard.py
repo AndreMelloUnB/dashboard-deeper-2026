@@ -55,9 +55,12 @@ st.markdown(f"""<style>
   [data-testid="stMetricValue"] {{ color: {VERDE} !important; font-size: 1.7rem !important; font-weight: 800 !important; }}
   [data-testid="stMetricDelta"] svg {{ display: none; }}
   [data-testid="stMetricDelta"] > div {{ color: {VERDE} !important; font-weight: 600; font-size: 0.72rem; }}
-  [data-testid="stMetricLabel"] button,
-  [data-testid="stMetricLabel"] [data-testid="stTooltipIcon"] {{
-    color: {VERDE} !important; opacity: 1 !important;
+  [data-testid="stMetricLabel"] button {{
+    background: white !important; border-radius: 50% !important;
+    opacity: 1 !important; padding: 0 !important;
+  }}
+  [data-testid="stMetricLabel"] button svg {{
+    fill: {VERDE} !important;
   }}
 
   /* ── Typography ── */
