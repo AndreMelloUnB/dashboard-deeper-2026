@@ -59,10 +59,6 @@ st.markdown(f"""<style>
   [data-testid="stMetricLabel"] [data-testid="stTooltipIcon"] {{
     color: {VERDE} !important; opacity: 1 !important;
   }}
-  [data-testid="stMetricLabel"] button svg,
-  [data-testid="stMetricLabel"] [data-testid="stTooltipIcon"] svg {{
-    fill: {VERDE} !important; stroke: {VERDE} !important;
-  }}
 
   /* ── Typography ── */
   h2, h3 {{ color: {VERDE} !important; }}
