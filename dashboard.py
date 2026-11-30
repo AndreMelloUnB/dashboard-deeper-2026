@@ -55,6 +55,14 @@ st.markdown(f"""<style>
   [data-testid="stMetricValue"] {{ color: {VERDE} !important; font-size: 1.7rem !important; font-weight: 800 !important; }}
   [data-testid="stMetricDelta"] svg {{ display: none; }}
   [data-testid="stMetricDelta"] > div {{ color: {VERDE} !important; font-weight: 600; font-size: 0.72rem; }}
+  [data-testid="stMetricLabel"] button,
+  [data-testid="stMetricLabel"] [data-testid="stTooltipIcon"] {{
+    color: {VERDE} !important; opacity: 1 !important;
+  }}
+  [data-testid="stMetricLabel"] button svg,
+  [data-testid="stMetricLabel"] [data-testid="stTooltipIcon"] svg {{
+    fill: {VERDE} !important; stroke: {VERDE} !important;
+  }}
 
   /* ── Typography ── */
   h2, h3 {{ color: {VERDE} !important; }}
@@ -381,7 +389,12 @@ with st.sidebar:
         options=list(AREA_LABELS.keys()),
         format_func=lambda x: AREA_LABELS[x],
     )
-    name_search = st.text_input("Buscar por nome", placeholder="Ex.: João Silva")
+    _all_names = [None] + sorted(df_full["Nome"].dropna().astype(str).unique().tolist())
+    name_search = st.selectbox(
+        "Buscar por nome",
+        options=_all_names,
+        format_func=lambda x: "— Todos os voluntários —" if x is None else x,
+    )
 
     st.markdown(f"<hr style='border-color:{BEGE};opacity:0.25;margin:16px 0;'/>",
                 unsafe_allow_html=True)
@@ -405,7 +418,7 @@ if sel_areas:
         mask = mask | (df[a] == "Sim")
     df = df[mask]
 if name_search:
-    df = df[df["Nome"].str.contains(name_search, case=False, na=False)]
+    df = df[df["Nome"] == name_search]
 
 # ── Header ────────────────────────────────────────────────────────────────────
 logo_img = (f'<img src="data:image/png;base64,{logo_b64}" style="height:54px;object-fit:contain;"/>'
@@ -421,7 +434,7 @@ st.markdown(f"""
       Novos Volunt&aacute;rios
     </h1>
     <p style="color:{CLARO};margin:5px 0 0;font-size:0.78rem;letter-spacing:0.8px;text-transform:uppercase;">
-      Deeper Night 2026 &nbsp;&middot;&nbsp; Atualizado {last_update}
+      Atualizado {last_update}
     </p>
   </div>
   <div style="text-align:right;border-left:1px solid rgba(169,192,194,0.3);padding-left:20px;">
