@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Pastas de imagens internas (não necessárias no deploy)
+imagens-dasborad-antigo/
+melhorias/
